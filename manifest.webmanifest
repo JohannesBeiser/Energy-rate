@@ -1,11 +1,12 @@
 {
-  "name": "Energy Drink Ratings",
-  "short_name": "Energy",
+  "name": "Addictionary",
+  "short_name": "Addictionary",
+  "description": "Rate every energy drink you try.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F2F2F7",
-  "theme_color": "#F2F2F7",
+  "background_color": "#EEF7FF",
+  "theme_color": "#EEF7FF",
   "icons": [
     {"src": "icon-180.png", "sizes": "180x180", "type": "image/png"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}

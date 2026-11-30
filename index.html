@@ -2,201 +2,299 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Energy Drinks</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Addictionary</title>
+<meta name="description" content="Rate every energy drink you try.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Energy">
+<meta name="apple-mobile-web-app-title" content="Addictionary">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF7FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1622" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-180.png">
+<link rel="icon" href="icon-64.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 <style>
-/* Looks like an iOS app: grouped background, inset white cards, system font, large title. */
+/* Pastel sky blue from the icon, with the bolt's orange as the one accent. */
 :root{color-scheme:light dark;
-  --bg:#F2F2F7;--card:#FFFFFF;--ink:#000;--muted:#8E8E93;--line:#E5E5EA;--field:#F2F2F7;
-  --blue:#007AFF;--gold:#FFB800;--star-off:#D1D1D6;--red:#FF3B30}
+  --bg:#EEF7FF;--card:#FFFFFF;--ink:#1D2A3A;--muted:#7A8AA0;--line:#E2ECF6;--field:#F3F8FD;
+  --blue:#5B9BE0;--blue-soft:#DDF1FF;--orange:#FFA94D;--star-off:#D6E2EE;--red:#E5484D;--shadow:0 6px 24px rgba(60,110,170,.12)}
 @media (prefers-color-scheme:dark){:root{
-  --bg:#000;--card:#1C1C1E;--ink:#fff;--muted:#8E8E93;--line:#38383A;--field:#2C2C2E;
-  --blue:#0A84FF;--gold:#FFC83D;--star-off:#48484A;--red:#FF453A}}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  --bg:#0F1622;--card:#182232;--ink:#EAF2FB;--muted:#8A9BB2;--line:#243247;--field:#1F2B3E;
+  --blue:#7FB3E8;--blue-soft:#1E3550;--orange:#FFB86B;--star-off:#33445C;--red:#FF6B6E;--shadow:0 6px 24px rgba(0,0,0,.35)}}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
-  padding:calc(env(safe-area-inset-top) + 8px) max(16px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 32px) max(16px,env(safe-area-inset-left));
-  -webkit-user-select:none;user-select:none;overscroll-behavior-y:none}
-main{max-width:560px;margin:0 auto}
-h1{font-size:34px;font-weight:700;letter-spacing:.01em;margin:44px 4px 18px}
-h2{font-size:13px;font-weight:400;color:var(--muted);text-transform:uppercase;letter-spacing:.02em;margin:28px 16px 8px}
-.card{background:var(--card);border-radius:12px;overflow:hidden}
-.row{padding:12px 16px;border-bottom:.5px solid var(--line)}
-.row:last-child{border-bottom:0}
-label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
-input,textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--field);border:0;border-radius:10px;padding:11px 12px;outline:none;-webkit-user-select:text;user-select:text;-webkit-appearance:none}
-textarea{min-height:92px;resize:none;line-height:1.35}
-input:focus,textarea:focus{box-shadow:0 0 0 2px var(--blue)}
-.stars{display:flex;gap:6px;align-items:center}
-.stars button{flex:none;width:44px;height:44px;border:0;background:none;padding:0;font-size:34px;line-height:44px;color:var(--star-off);cursor:pointer;transition:transform .12s}
-.stars button.on{color:var(--gold)}
-.stars button:active{transform:scale(.85)}
-.stars .hint{margin-left:auto;font-size:15px;color:var(--muted)}
-.submit{display:block;width:100%;margin-top:16px;padding:15px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-weight:600;font-size:17px;cursor:pointer}
-.submit:active{opacity:.7}
-.error{color:var(--red);font-size:15px;margin:10px 16px 0;min-height:1.2em}
-.entry{display:flex;gap:12px;align-items:flex-start}
-.entry .body{flex:1;min-width:0}
-.entry .name{font-weight:600;overflow-wrap:anywhere}
-.entry .rating{color:var(--gold);font-size:17px;letter-spacing:1px;margin-top:2px}
-.entry .desc{color:var(--ink);opacity:.8;font-size:15px;margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}
-.entry .when{color:var(--muted);font-size:13px;margin-top:6px}
-.entry .del{flex:none;border:0;background:none;color:var(--muted);font-size:15px;padding:4px 0 4px 8px;cursor:pointer}
-.entry .del.sure{color:var(--red);font-weight:600}
-.empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:15px}
-.count{float:right;text-transform:none}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translate(-50%,20px);opacity:0;background:rgba(60,60,67,.92);color:#fff;padding:10px 18px;border-radius:20px;font-size:15px;transition:.25s;pointer-events:none}
-.toast.show{opacity:1;transform:translate(-50%,0)}
+body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior-y:none}
+.wrap{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) max(16px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 120px) max(16px,env(safe-area-inset-left))}
+
+header{display:flex;align-items:center;gap:12px;margin:12px 4px 20px}
+header img{width:44px;height:44px;border-radius:11px;box-shadow:var(--shadow)}
+.logo{font-family:Audiowide,"Arial Rounded MT Bold",system-ui,sans-serif;font-size:clamp(26px,7vw,34px);letter-spacing:.01em;line-height:1;margin:0}
+.logo span{color:var(--blue)}
+.tagline{font-size:13px;color:var(--muted);margin-top:4px}
+
+.tools{display:flex;gap:10px;align-items:center;margin:0 0 14px}
+.search{flex:1;position:relative}
+.search input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px 36px;outline:none;-webkit-user-select:text;user-select:text;-webkit-appearance:none}
+.search input:focus{border-color:var(--blue)}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
+.sort{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;flex:none}
+.sort button{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--muted);padding:7px 10px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.sort button.on{background:var(--blue-soft);color:var(--ink)}
+
+.list{display:grid;gap:10px}
+.item{background:var(--card);border-radius:18px;padding:14px 16px 14px 14px;box-shadow:var(--shadow);cursor:pointer;display:flex;gap:12px;align-items:center;transition:transform .12s}
+.item:active{transform:scale(.985)}
+.item .badge{flex:none;width:44px;height:44px;border-radius:13px;background:var(--blue-soft);display:grid;place-items:center;font-family:Audiowide,system-ui,sans-serif;font-size:18px;color:var(--blue)}
+.item .main{flex:1;min-width:0}
+.item .name{font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .desc{color:var(--muted);font-size:14px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.item .side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.bolts{display:flex;gap:1px}
+.bolts svg{width:14px;height:18px}
+.item .when{color:var(--muted);font-size:12px;white-space:nowrap}
+.on-bolt{fill:var(--orange)}.off-bolt{fill:var(--star-off)}
+.empty{text-align:center;padding:56px 24px;color:var(--muted)}
+.empty svg{width:120px;height:120px;margin-bottom:12px;opacity:.9}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+
+.fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom) + 22px);width:62px;height:62px;border-radius:31px;border:0;background:var(--blue);color:#fff;box-shadow:0 10px 26px rgba(70,130,200,.45);cursor:pointer;display:grid;place-items:center;transition:transform .15s}
+.fab:active{transform:scale(.92)}
+.fab svg{width:28px;height:28px}
+
+/* bottom sheet */
+.scrim{position:fixed;inset:0;background:rgba(10,20,35,.35);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:640px;background:var(--card);border-radius:22px 22px 0 0;padding:10px max(18px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 18px) max(18px,env(safe-area-inset-left));transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(0,0,0,.15);max-height:92vh;overflow:auto}
+.sheet.open{transform:none}
+.grabber{width:38px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sheet-head h2{font-size:18px;margin:0}
+.link{border:0;background:none;font:inherit;font-size:16px;color:var(--blue);cursor:pointer;padding:6px 0}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px 2px}
+.field input,.field textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--field);border:1px solid transparent;border-radius:12px;padding:12px;outline:none;-webkit-user-select:text;user-select:text;-webkit-appearance:none}
+.field textarea{min-height:96px;resize:none}
+.field input:focus,.field textarea:focus{border-color:var(--blue)}
+.pick{display:flex;align-items:center;gap:4px}
+.pick button{width:46px;height:50px;border:0;background:none;cursor:pointer;padding:0;transition:transform .12s;display:grid;place-items:center}
+.pick button svg{width:28px;height:36px;fill:var(--star-off);transition:fill .15s}
+.pick button.on svg{fill:var(--orange)}
+.pick button:active{transform:scale(.85)}
+.pick .val{margin-left:auto;color:var(--muted);font-size:14px}
+.err{color:var(--red);font-size:14px;min-height:1.3em;margin:-4px 2px 8px}
+.save{width:100%;padding:15px;border:0;border-radius:14px;background:var(--blue);color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.save:active{opacity:.8}
+.delete{width:100%;margin-top:10px;padding:13px;border:0;border-radius:14px;background:none;color:var(--red);font:inherit;font-weight:600;cursor:pointer}
+
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 100px);transform:translate(-50%,16px);opacity:0;background:rgba(29,42,58,.94);color:#fff;padding:10px 12px 10px 18px;border-radius:22px;font-size:15px;transition:.25s;pointer-events:none;display:flex;gap:12px;align-items:center;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{border:0;background:none;color:#9CC8F5;font:inherit;font-weight:700;cursor:pointer;padding:2px 6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-  <h1>Energy Drinks</h1>
+<div class="wrap">
+  <header>
+    <img src="icon-180.png" alt="">
+    <div>
+      <h1 class="logo">Addict<span>ionary</span></h1>
+      <div class="tagline">Every can, rated.</div>
+    </div>
+  </header>
 
-  <h2>New rating</h2>
-  <form class="card" id="form" autocomplete="off">
-    <div class="row">
-      <label for="name">Name</label>
-      <input id="name" placeholder="e.g. Monster Ultra White" enterkeyhint="next">
+  <div class="tools" id="tools" hidden>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="Search" aria-label="Search drinks">
+    </label>
+    <div class="sort" role="tablist" aria-label="Sort">
+      <button data-s="new" class="on">New</button>
+      <button data-s="top">Top</button>
+      <button data-s="az">A–Z</button>
     </div>
-    <div class="row">
-      <label>Rating</label>
-      <div class="stars" id="stars" role="radiogroup" aria-label="Rating">
-        <button type="button" data-v="1" aria-label="1 star">★</button>
-        <button type="button" data-v="2" aria-label="2 stars">★</button>
-        <button type="button" data-v="3" aria-label="3 stars">★</button>
-        <button type="button" data-v="4" aria-label="4 stars">★</button>
-        <button type="button" data-v="5" aria-label="5 stars">★</button>
-        <span class="hint" id="hint">Tap to rate</span>
-      </div>
-    </div>
-    <div class="row">
-      <label for="desc">Description</label>
-      <textarea id="desc" placeholder="Taste, kick, would you buy it again?"></textarea>
-    </div>
-  </form>
-  <p class="error" id="error"></p>
-  <button class="submit" id="submit" type="button">Submit</button>
+  </div>
 
-  <h2>Your ratings <span class="count" id="count"></span></h2>
-  <div class="card" id="list"></div>
-</main>
-<div class="toast" id="toast"></div>
+  <div class="list" id="list"></div>
+</div>
+
+<button class="fab" id="add" aria-label="Add a drink">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+
+<div class="scrim" id="scrim"></div>
+<form class="sheet" id="sheet" autocomplete="off" aria-hidden="true">
+  <div class="grabber"></div>
+  <div class="sheet-head">
+    <button type="button" class="link" id="cancel">Cancel</button>
+    <h2 id="sheetTitle">New drink</h2>
+    <span style="width:52px"></span>
+  </div>
+  <div class="field">
+    <label for="name">Name</label>
+    <input id="name" placeholder="e.g. Red Bull Original" enterkeyhint="next">
+  </div>
+  <div class="field">
+    <label>Rating</label>
+    <div class="pick" id="pick">
+      <button type="button" data-v="1" aria-label="1 bolt"><svg viewBox="0 0 24 32"><path d="M15 1 3 18h8l-3 13L21 13h-8l4-12z"/></svg></button>
+      <button type="button" data-v="2" aria-label="2 bolts"><svg viewBox="0 0 24 32"><path d="M15 1 3 18h8l-3 13L21 13h-8l4-12z"/></svg></button>
+      <button type="button" data-v="3" aria-label="3 bolts"><svg viewBox="0 0 24 32"><path d="M15 1 3 18h8l-3 13L21 13h-8l4-12z"/></svg></button>
+      <button type="button" data-v="4" aria-label="4 bolts"><svg viewBox="0 0 24 32"><path d="M15 1 3 18h8l-3 13L21 13h-8l4-12z"/></svg></button>
+      <button type="button" data-v="5" aria-label="5 bolts"><svg viewBox="0 0 24 32"><path d="M15 1 3 18h8l-3 13L21 13h-8l4-12z"/></svg></button>
+      <span class="val" id="val">Tap to rate</span>
+    </div>
+  </div>
+  <div class="field">
+    <label for="desc">Description</label>
+    <textarea id="desc" placeholder="Taste, kick, would you buy it again?"></textarea>
+  </div>
+  <p class="err" id="err"></p>
+  <button type="submit" class="save" id="save">Add to list</button>
+  <button type="button" class="delete" id="del" hidden>Delete drink</button>
+</form>
+
+<div class="toast" id="toast"><span id="toastText"></span><button type="button" id="undo" hidden>Undo</button></div>
 
 <script>
 {
+  // Everything stays on this phone (localStorage). The key is the one the first version used, so nothing added before is lost.
   const KEY = "energy-drink-ratings";
   const $ = id => document.getElementById(id);
-  let rating = 0;
-  let pendingDelete = null;
-
-  // Saved on this phone only. Storage can be unavailable (private mode): the app still works for the visit.
-  function load() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; }
-  }
-  function save(items) {
-    try { localStorage.setItem(KEY, JSON.stringify(items)); return true; } catch { return false; }
-  }
   let items = load();
+  let sort = "new", query = "", rating = 0, editing = null, lastDeleted = null, toastTimer;
 
-  function setRating(v) {
-    rating = rating === v ? 0 : v;
-    document.querySelectorAll("#stars button").forEach(b => {
-      const on = Number(b.dataset.v) <= rating;
-      b.classList.toggle("on", on);
-      b.setAttribute("aria-checked", String(Number(b.dataset.v) === rating));
-    });
-    $("hint").textContent = rating ? `${rating} of 5` : "Tap to rate";
-  }
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch {} }
 
-  function fmt(ts) {
-    const d = new Date(ts);
-    return d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })
-      + ", " + d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+  const BOLT = '<path d="M15 1 3 18h8l-3 13L21 13h-8l4-12z"/>';
+  const bolts = n => Array.from({length:5},(_,i)=>`<svg viewBox="0 0 24 32" class="${i<n?"on-bolt":"off-bolt"}">${BOLT}</svg>`).join("");
+  const when = ts => new Date(ts).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+
+  function sorted() {
+    const q = query.trim().toLowerCase();
+    let list = items.filter(it => !q || it.name.toLowerCase().includes(q) || (it.desc || "").toLowerCase().includes(q));
+    if (sort === "new") list.sort((a, b) => b.at - a.at);
+    if (sort === "top") list.sort((a, b) => b.rating - a.rating || b.at - a.at);
+    if (sort === "az") list.sort((a, b) => a.name.localeCompare(b.name));
+    return list;
   }
 
   function render() {
+    $("tools").hidden = items.length === 0;
     const list = $("list");
     list.textContent = "";
-    $("count").textContent = items.length ? String(items.length) : "";
     if (!items.length) {
-      const e = document.createElement("div");
-      e.className = "empty";
-      e.textContent = "No ratings yet. Your first one will show up here.";
-      list.append(e);
+      list.innerHTML = `<div class="empty">
+        <svg viewBox="0 0 120 120"><path d="M60 34C50 27 34 26 20 29v58c14-3 30-2 40 5z" fill="var(--card)"/><path d="M60 34c10-7 26-8 40-5v58c-14-3-30-2-40 5z" fill="var(--field)"/><path d="M19 30v59c15-3 31-2 41 6 10-8 26-9 41-6V30" fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-linejoin="round"/><path d="M45 50l-8 15h6l-3 13 10-17h-6l4-11z" fill="var(--orange)"/></svg>
+        <b>Nothing here yet</b>Tap + to rate your first can.</div>`;
       return;
     }
-    for (const it of items) {
-      const row = document.createElement("div");
-      row.className = "row entry";
-      const body = document.createElement("div");
-      body.className = "body";
+    const shown = sorted();
+    if (!shown.length) {
+      const e = document.createElement("div"); e.className = "empty"; e.textContent = "No drink matches your search.";
+      list.append(e); return;
+    }
+    for (const it of shown) {
+      const card = document.createElement("div");
+      card.className = "item"; card.tabIndex = 0;
+      const badge = document.createElement("div"); badge.className = "badge";
+      badge.textContent = (it.name.trim()[0] || "?").toUpperCase();
+      const main = document.createElement("div"); main.className = "main";
       const name = document.createElement("div"); name.className = "name"; name.textContent = it.name;
-      const stars = document.createElement("div"); stars.className = "rating";
-      stars.textContent = "★".repeat(it.rating) + "☆".repeat(5 - it.rating);
-      stars.setAttribute("aria-label", `${it.rating} of 5 stars`);
-      body.append(name, stars);
-      if (it.desc) { const d = document.createElement("div"); d.className = "desc"; d.textContent = it.desc; body.append(d); }
-      const when = document.createElement("div"); when.className = "when"; when.textContent = fmt(it.at); body.append(when);
-      const del = document.createElement("button");
-      del.type = "button";
-      const sure = pendingDelete === it.id;
-      del.className = "del" + (sure ? " sure" : "");
-      del.textContent = sure ? "Delete?" : "Delete";
-      del.onclick = () => {
-        if (pendingDelete === it.id) {
-          items = items.filter(x => x.id !== it.id);
-          pendingDelete = null;
-          save(items);
-          toast("Deleted");
-        } else {
-          pendingDelete = it.id;
-          setTimeout(() => { if (pendingDelete === it.id) { pendingDelete = null; render(); } }, 3000);
-        }
-        render();
-      };
-      row.append(body, del);
-      list.append(row);
+      main.append(name);
+      if (it.desc) { const d = document.createElement("div"); d.className = "desc"; d.textContent = it.desc; main.append(d); }
+      const side = document.createElement("div"); side.className = "side";
+      const b = document.createElement("div"); b.className = "bolts"; b.innerHTML = bolts(it.rating);
+      b.setAttribute("aria-label", `${it.rating} of 5`);
+      const w = document.createElement("div"); w.className = "when"; w.textContent = when(it.at);
+      side.append(b, w);
+      card.append(badge, main, side);
+      card.onclick = () => openSheet(it);
+      card.onkeydown = e => { if (e.key === "Enter") openSheet(it); };
+      list.append(card);
     }
   }
 
-  let toastTimer;
-  function toast(text) {
-    const t = $("toast");
-    t.textContent = text;
-    t.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove("show"), 1600);
+  function setRating(v) {
+    rating = v;
+    document.querySelectorAll("#pick button").forEach(b => b.classList.toggle("on", Number(b.dataset.v) <= v));
+    $("val").textContent = v ? `${v} of 5` : "Tap to rate";
   }
 
-  function submit() {
-    const name = $("name").value.trim();
-    const desc = $("desc").value.trim();
-    const error = $("error");
-    if (!name) { error.textContent = "Give the drink a name."; $("name").focus(); return; }
-    if (!rating) { error.textContent = "Tap 1 to 5 stars to rate it."; return; }
-    error.textContent = "";
-    items.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, rating, desc, at: Date.now() });
-    const kept = save(items);
-    $("name").value = ""; $("desc").value = ""; setRating(0);
+  function openSheet(item) {
+    editing = item || null;
+    $("sheetTitle").textContent = item ? "Edit drink" : "New drink";
+    $("save").textContent = item ? "Save changes" : "Add to list";
+    $("del").hidden = !item;
+    $("name").value = item ? item.name : "";
+    $("desc").value = item ? item.desc || "" : "";
+    setRating(item ? item.rating : 0);
+    $("err").textContent = "";
+    $("sheet").classList.add("open"); $("scrim").classList.add("open");
+    $("sheet").setAttribute("aria-hidden", "false");
+    if (!item) setTimeout(() => $("name").focus(), 280);
+  }
+  function closeSheet() {
     document.activeElement && document.activeElement.blur();
-    render();
-    toast(kept ? "Saved" : "Added, but this browser can't keep it");
+    $("sheet").classList.remove("open"); $("scrim").classList.remove("open");
+    $("sheet").setAttribute("aria-hidden", "true");
   }
 
-  document.querySelectorAll("#stars button").forEach(b => b.onclick = () => setRating(Number(b.dataset.v)));
-  $("submit").onclick = submit;
-  $("form").onsubmit = e => { e.preventDefault(); submit(); };
+  function submit(e) {
+    e.preventDefault();
+    const name = $("name").value.trim(), desc = $("desc").value.trim();
+    if (!name) { $("err").textContent = "Give the drink a name."; $("name").focus(); return; }
+    if (!rating) { $("err").textContent = "Tap 1 to 5 bolts to rate it."; return; }
+    if (editing) {
+      Object.assign(editing, { name, desc, rating });
+      toast("Saved");
+    } else {
+      items.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, rating, desc, at: Date.now() });
+      toast("Added");
+    }
+    save(); closeSheet(); render();
+  }
+
+  function remove() {
+    if (!editing) return;
+    lastDeleted = editing;
+    items = items.filter(x => x.id !== editing.id);
+    save(); closeSheet(); render();
+    toast(`${lastDeleted.name} deleted`, true);
+  }
+
+  function toast(text, undo = false) {
+    $("toastText").textContent = text;
+    $("undo").hidden = !undo;
+    $("toast").classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { $("toast").classList.remove("show"); lastDeleted = null; }, undo ? 5000 : 1600);
+  }
+
+  $("undo").onclick = () => {
+    if (!lastDeleted) return;
+    items.push(lastDeleted); lastDeleted = null;
+    save(); render(); $("toast").classList.remove("show");
+  };
+  $("add").onclick = () => openSheet(null);
+  $("cancel").onclick = closeSheet;
+  $("scrim").onclick = closeSheet;
+  $("sheet").onsubmit = submit;
+  $("del").onclick = remove;
   $("name").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("desc").focus(); } });
+  document.querySelectorAll("#pick button").forEach(b => b.onclick = () => setRating(Number(b.dataset.v) === rating ? 0 : Number(b.dataset.v)));
+  document.querySelectorAll(".sort button").forEach(b => b.onclick = () => {
+    sort = b.dataset.s;
+    document.querySelectorAll(".sort button").forEach(x => x.classList.toggle("on", x === b));
+    render();
+  });
+  $("q").addEventListener("input", e => { query = e.target.value; render(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
   render();
 }
 </script>
