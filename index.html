@@ -49,9 +49,9 @@ header img{width:44px;height:44px;border-radius:11px;box-shadow:var(--shadow)}
 .list{display:grid;gap:10px}
 .item{background:var(--card);border-radius:18px;padding:14px 16px 14px 14px;box-shadow:var(--shadow);cursor:pointer;display:flex;gap:12px;align-items:center;transition:transform .12s}
 .item:active{transform:scale(.985)}
-.item .badge{flex:none;width:44px;height:44px;border-radius:13px;background:var(--blue-soft);display:grid;place-items:center;font-family:"Chakra Petch",system-ui,sans-serif;font-size:18px;color:var(--blue);font-weight:700}
-.item .badge img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
-.item .badge.photo{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.item .badge,.fav .badge{flex:none;width:44px;height:44px;border-radius:13px;background:var(--blue-soft);display:grid;place-items:center;font-family:"Chakra Petch",system-ui,sans-serif;font-size:18px;color:var(--blue);font-weight:700}
+.item .badge img,.fav .badge img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.item .badge.photo,.fav .badge.photo{background:none;box-shadow:inset 0 0 0 1px var(--line)}
 .item .main{flex:1;min-width:0}
 .item .name{font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item .desc{color:var(--muted);font-size:14px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
@@ -104,6 +104,83 @@ header img{width:44px;height:44px;border-radius:11px;box-shadow:var(--shadow)}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 100px);transform:translate(-50%,16px);opacity:0;background:rgba(29,42,58,.94);color:#fff;padding:10px 12px 10px 18px;border-radius:22px;font-size:15px;transition:.25s;pointer-events:none;display:flex;gap:12px;align-items:center;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast button{border:0;background:none;color:#9CC8F5;font:inherit;font-weight:700;cursor:pointer;padding:2px 6px}
+
+/* ---- Tracker: tabs, dashboard, list extras, detail, statistics ---- */
+.tabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:3px;margin:0 0 16px}
+.tabs button{flex:1;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--muted);padding:9px 6px;border-radius:11px;cursor:pointer}
+.tabs button.on{background:var(--blue-soft);color:var(--ink)}
+.notice{background:var(--blue-soft);color:var(--ink);border-radius:14px;padding:11px 14px;font-size:14px;margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.tile{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+.tile .k{font-size:13px;color:var(--muted)}
+.tile .v{font-family:"Chakra Petch",system-ui,sans-serif;font-size:30px;font-weight:700;line-height:1.15;margin-top:2px}
+.tile .s{font-size:13px;color:var(--muted);margin-top:2px}
+.tile.wide{grid-column:1/-1}
+.fav{display:flex;align-items:center;gap:12px;cursor:pointer}
+.fav .main{flex:1;min-width:0}
+.fav .nm{font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:10px}
+.card h3{font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h3 small{font-size:13px;font-weight:400;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px}
+.bars .b{flex:1 0 6px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.bars .b i{display:block;width:100%;background:var(--blue);border-radius:4px 4px 1px 1px;min-height:2px;opacity:.85}
+.bars .b.zero i{background:var(--star-off);opacity:1}
+.bars .b.max i{background:var(--orange);opacity:1}
+.bars .b em{font-style:normal;font-size:10px;color:var(--ink);font-weight:700;line-height:1.3}
+.axis{display:flex;gap:3px;margin-top:4px}
+.axis span{flex:1 0 6px;text-align:center;font-size:10px;color:var(--muted);white-space:nowrap;overflow:visible}
+.chartscroll{overflow-x:auto;padding-top:16px}
+.badge2{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:8px;vertical-align:middle}
+.badge2.zero{background:var(--blue-soft);color:var(--blue)}
+.badge2.sugar{background:#FFE9D2;color:#B5640F}
+@media (prefers-color-scheme:dark){.badge2.sugar{background:#3E2A14;color:var(--orange)}}
+.item .meta{display:flex;gap:6px;align-items:center;margin-top:4px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.score{font-size:12px;color:var(--muted);font-weight:600}
+.plus{flex:none;width:40px;height:40px;border-radius:20px;border:0;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;cursor:pointer;transition:transform .12s}
+.plus:active{transform:scale(.88)}
+.plus svg{width:20px;height:20px}
+.seg{display:flex;background:var(--field);border-radius:12px;padding:3px}
+.seg button{flex:1;border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--muted);padding:9px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.rate-row{margin-bottom:12px}
+.rate-row .lbl{font-size:15px;font-weight:600}
+.rate-row .hint{font-size:12px;color:var(--muted)}
+.pick.small button{width:40px;height:42px}
+.pick.small button svg{width:24px;height:31px}
+#overall{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.overall{display:flex;justify-content:space-between;align-items:center;background:var(--field);border-radius:12px;padding:10px 12px;margin-bottom:14px;font-weight:700}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line);cursor:pointer}
+.rank li:first-child{border-top:0}
+.rank .n{width:22px;text-align:right;color:var(--muted);font-weight:700;font-size:14px;flex:none}
+.rank .mini{flex:none;width:32px;height:32px;border-radius:9px;background:var(--blue-soft);display:grid;place-items:center;overflow:hidden;font-family:"Chakra Petch",system-ui,sans-serif;color:var(--blue);font-weight:700;font-size:14px}
+.rank .mini img{width:100%;height:100%;object-fit:cover}
+.rank .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.rank .r{flex:none;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.none{color:var(--muted);font-size:14px}
+.stepper{display:flex;align-items:center;justify-content:center;gap:6px;margin:-4px 0 12px}
+.stepper button{border:0;background:none;color:var(--blue);font-size:24px;width:44px;height:40px;cursor:pointer}
+.stepper button:disabled{color:var(--star-off);cursor:default}
+.stepper b{min-width:150px;text-align:center;font-size:17px}
+.split{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--star-off);margin:4px 0 8px}
+.split i:first-child{background:var(--blue)}.split i:last-child{background:var(--orange)}
+.legend{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.detail-top{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.detail-top .big{flex:none;width:96px;height:96px;border-radius:22px;background:var(--blue-soft);display:grid;place-items:center;overflow:hidden;font-family:"Chakra Petch",system-ui,sans-serif;font-size:40px;color:var(--blue);font-weight:700}
+.detail-top .big img{width:100%;height:100%;object-fit:cover}
+.detail-top h2{margin:0 0 4px;font-size:22px;overflow-wrap:anywhere}
+.kv{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.kv:first-child{border-top:0}
+.kv span{color:var(--muted);font-size:15px}
+.log{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}
+.log li{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:15px;font-variant-numeric:tabular-nums}
+.log li:first-child{border-top:0}
+.log li.pre{color:var(--muted)}
+.log button{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;padding:0 4px;line-height:1}
+.btnrow{display:flex;gap:10px;margin-top:12px}
+.btnrow .save{flex:1}
+.ghost{flex:1;padding:15px;border:0;border-radius:14px;background:var(--blue-soft);color:var(--ink);font:inherit;font-weight:700;font-size:17px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -117,22 +194,34 @@ header img{width:44px;height:44px;border-radius:11px;box-shadow:var(--shadow)}
     </div>
   </header>
 
-  <div class="tools" id="tools" hidden>
-    <label class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-      <input id="q" type="search" placeholder="Search" aria-label="Search drinks">
-    </label>
-    <div class="sort" role="tablist" aria-label="Sort">
-      <button data-s="new" class="on">New</button>
-      <button data-s="top">Top</button>
-      <button data-s="az">A–Z</button>
-    </div>
-  </div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button data-v="home" class="on">Home</button>
+    <button data-v="drinks">Drinks</button>
+    <button data-v="stats">Statistics</button>
+  </nav>
 
-  <div class="list" id="list"></div>
+  <section id="home"></section>
+
+  <section id="drinks" hidden>
+    <div class="tools" id="tools" hidden>
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" placeholder="Search" aria-label="Search drinks">
+      </label>
+      <div class="sort" role="tablist" aria-label="Sort">
+        <button data-s="new" class="on">New</button>
+        <button data-s="top">Top</button>
+        <button data-s="most">Most</button>
+        <button data-s="az">A–Z</button>
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section id="stats" hidden></section>
 </div>
 
-<button class="fab" id="add" aria-label="Add a drink">
+<button class="fab" id="add" aria-label="Add a new drink">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
 </button>
 
@@ -151,33 +240,44 @@ header img{width:44px;height:44px;border-radius:11px;box-shadow:var(--shadow)}
     <div class="photo-side">
       <button type="button" class="link" id="photoPick">Add photo</button>
       <button type="button" class="link red" id="photoRemove" hidden>Remove photo</button>
-      <span class="hint" id="photoHint">Optional. Shown in the list.</span>
+      <span class="hint" id="photoHint">A photo of the can. Shown in the list.</span>
     </div>
     <input type="file" id="photoInput" accept="image/*" hidden>
   </div>
   <div class="field">
     <label for="name">Name</label>
-    <input id="name" placeholder="e.g. Red Bull Original" enterkeyhint="next">
+    <input id="name" placeholder="e.g. Red Bull Classic" enterkeyhint="done">
   </div>
   <div class="field">
-    <label>Rating</label>
-    <div class="pick" id="pick">
-      <button type="button" data-v="1" aria-label="1 bolt"><svg viewBox="0 0 24 32"><path d="M15 1 3 18h8l-3 13L21 13h-8l4-12z"/></svg></button>
-      <button type="button" data-v="2" aria-label="2 bolts"><svg viewBox="0 0 24 32"><path d="M15 1 3 18h8l-3 13L21 13h-8l4-12z"/></svg></button>
-      <button type="button" data-v="3" aria-label="3 bolts"><svg viewBox="0 0 24 32"><path d="M15 1 3 18h8l-3 13L21 13h-8l4-12z"/></svg></button>
-      <button type="button" data-v="4" aria-label="4 bolts"><svg viewBox="0 0 24 32"><path d="M15 1 3 18h8l-3 13L21 13h-8l4-12z"/></svg></button>
-      <button type="button" data-v="5" aria-label="5 bolts"><svg viewBox="0 0 24 32"><path d="M15 1 3 18h8l-3 13L21 13h-8l4-12z"/></svg></button>
-      <span class="val" id="val">Tap to rate</span>
+    <label>Zero or sugar</label>
+    <div class="seg" id="kind">
+      <button type="button" data-k="zero">Zero</button>
+      <button type="button" data-k="sugar">Sugar</button>
     </div>
   </div>
   <div class="field">
-    <label for="desc">Description</label>
-    <textarea id="desc" placeholder="Taste, kick, would you buy it again?"></textarea>
+    <label>Rating</label>
+    <div id="rates"></div>
+  </div>
+  <div class="overall"><span>Overall</span><span id="overall">–</span></div>
+  <div class="field">
+    <label for="desc">Notes</label>
+    <textarea id="desc" placeholder="Anything else worth remembering?"></textarea>
   </div>
   <p class="err" id="err"></p>
-  <button type="submit" class="save" id="save">Add to list</button>
+  <button type="submit" class="save" id="save">Add and count one</button>
   <button type="button" class="delete" id="del" hidden>Delete drink</button>
 </form>
+
+<div class="sheet" id="detail" aria-hidden="true">
+  <div class="grabber"></div>
+  <div class="sheet-head">
+    <button type="button" class="link" id="dClose">Close</button>
+    <h2>Drink</h2>
+    <button type="button" class="link" id="dEdit">Edit</button>
+  </div>
+  <div id="dBody"></div>
+</div>
 
 <div class="toast" id="toast"><span id="toastText"></span><button type="button" id="undo" hidden>Undo</button></div>
 
@@ -185,71 +285,279 @@ header img{width:44px;height:44px;border-radius:11px;box-shadow:var(--shadow)}
 {
   // Everything stays on this phone (localStorage). The key is the one the first version used, so nothing added before is lost.
   const KEY = "energy-drink-ratings";
+  // Counting starts on 1 January 2027. A drink logged before that is kept and listed, but no statistic counts it.
+  const START = new Date(2027, 0, 1).getTime();
+  // The rating categories. To add one later, add a line here: older drinks simply have no rating for it
+  // until edited, and the overall rating is the average of the categories that are rated.
+  const CATS = [
+    { key: "carbonation", label: "Carbonation", hint: "How much fizz, and how it feels" },
+    { key: "taste", label: "Taste", hint: "How good it tastes" },
+    { key: "size", label: "Can size", hint: "How good the size of the can is" },
+  ];
   const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   let items = load();
-  let sort = "new", query = "", rating = 0, photo = null, editing = null, lastDeleted = null, toastTimer;
+  let view = "home", sort = "new", query = "", ratings = {}, kind = null, photo = null, editing = null, shown = null;
+  let undoAction = null, toastTimer;
+  let period = "month", cursor = startOf("month", Math.max(Date.now(), START));
 
-  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } }
+  // A drink from the first version had one rating and no log: it keeps that rating as its overall until rated by category.
+  function load() {
+    let list;
+    try { list = JSON.parse(localStorage.getItem(KEY)) || []; } catch { list = []; }
+    for (const it of list) { if (!it.ratings) it.ratings = {}; if (!Array.isArray(it.log)) it.log = []; }
+    return list;
+  }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(items)); return true; } catch { return false; } }
 
-  const BOLT = '<path d="M15 1 3 18h8l-3 13L21 13h-8l4-12z"/>';
-  const bolts = n => Array.from({length:5},(_,i)=>`<svg viewBox="0 0 24 32" class="${i<n?"on-bolt":"off-bolt"}">${BOLT}</svg>`).join("");
-  const when = ts => new Date(ts).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  // ---- figures ----
+  function overall(it) {
+    const v = CATS.map(c => it.ratings[c.key]).filter(n => n > 0);
+    if (v.length) return v.reduce((a, b) => a + b, 0) / v.length;
+    return it.rating || 0;
+  }
+  const fmtScore = n => n ? n.toFixed(1).replace(/\.0$/, "") : "–";
+  const counted = ts => ts >= START;
+  const countIn = (it, from = START, to = Infinity) => it.log.filter(t => counted(t) && t >= from && t < to).length;
+  const allLogs = () => items.flatMap(it => it.log.map(t => ({ t, it })));
+  function startOf(unit, ts) {
+    const d = new Date(ts);
+    return unit === "year" ? new Date(d.getFullYear(), 0, 1).getTime() : new Date(d.getFullYear(), d.getMonth(), 1).getTime();
+  }
+  function addUnit(unit, ts, n) {
+    const d = new Date(ts);
+    return unit === "year" ? new Date(d.getFullYear() + n, 0, 1).getTime() : new Date(d.getFullYear(), d.getMonth() + n, 1).getTime();
+  }
+  const monthName = (ts, style = "long") => new Date(ts).toLocaleDateString(undefined, { month: style, year: "numeric" });
+  const day = ts => new Date(ts).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  const time = ts => new Date(ts).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
-  function sorted() {
+  function ranked(from = START, to = Infinity) {
+    return items.map(it => ({ it, n: countIn(it, from, to) })).filter(x => x.n > 0)
+      .sort((a, b) => b.n - a.n || overall(b.it) - overall(a.it) || a.it.name.localeCompare(b.it.name));
+  }
+
+  // ---- drawing pieces ----
+  const BOLT = '<path d="M15 1 3 18h8l-3 13L21 13h-8l4-12z"/>';
+  const bolts = n => Array.from({ length: 5 }, (_, i) => `<svg viewBox="0 0 24 32" class="${i < Math.round(n) ? "on-bolt" : "off-bolt"}">${BOLT}</svg>`).join("");
+  const kindBadge = it => it.zero === true ? '<span class="badge2 zero">Zero</span>' : it.zero === false ? '<span class="badge2 sugar">Sugar</span>' : "";
+  function pic(it, cls) {
+    return it.photo ? `<div class="${cls}${cls === "badge" ? " photo" : ""}"><img src="${it.photo}" alt="" loading="lazy"></div>`
+      : `<div class="${cls}">${esc((it.name.trim()[0] || "?").toUpperCase())}</div>`;
+  }
+  function barChart(values, labels, opts = {}) {
+    const max = Math.max(1, ...values), top = Math.max(...values);
+    const bars = values.map((v, i) => `<div class="b${v === 0 ? " zero" : ""}${opts.markMax && v === top && v > 0 ? " max" : ""}" title="${esc(labels[i])}: ${v}">${v && opts.numbers ? `<em>${v}</em>` : ""}<i style="height:${v ? Math.max(4, v / max * 100) : 2}%"></i></div>`).join("");
+    const axis = labels.map((l, i) => `<span>${opts.every && i % opts.every ? "" : esc(l)}</span>`).join("");
+    const w = opts.minWidth ? ` style="min-width:${opts.minWidth}px"` : "";
+    return `<div class="chartscroll"><div${w}><div class="bars">${bars}</div><div class="axis">${axis}</div></div></div>`;
+  }
+  function rankList(rows, right, limit = 10) {
+    if (!rows.length) return '<p class="none">Nothing yet.</p>';
+    return `<ol class="rank">${rows.slice(0, limit).map((r, i) => `<li data-id="${r.it.id}"><span class="n">${i + 1}</span>${pic(r.it, "mini")}<span class="t">${esc(r.it.name)}</span><span class="r">${right(r)}</span></li>`).join("")}</ol>`;
+  }
+  function wireRanks(root) { root.querySelectorAll("[data-id]").forEach(el => el.onclick = () => openDetail(items.find(x => x.id === el.dataset.id))); }
+
+  // ---- Home ----
+  function renderHome() {
+    const root = $("home");
+    const total = items.reduce((a, it) => a + countIn(it), 0);
+    const pre = items.reduce((a, it) => a + it.log.filter(t => !counted(t)).length, 0);
+    const top = ranked()[0];
+    const now = Date.now(), m0 = startOf("month", now), m1 = addUnit("month", m0, 1), prev = addUnit("month", m0, -1);
+    const thisMonth = items.reduce((a, it) => a + countIn(it, m0, m1), 0);
+    const lastMonth = items.reduce((a, it) => a + countIn(it, prev, m0), 0);
+    const days = new Date(new Date(m0).getFullYear(), new Date(m0).getMonth() + 1, 0).getDate();
+    const perDay = Array(days).fill(0);
+    for (const { t } of allLogs()) if (counted(t) && t >= m0 && t < m1) perDay[new Date(t).getDate() - 1]++;
+    let html = "";
+    if (now < START) html += `<div class="notice">Counting starts on 1 January 2027. Drinks you log before then are kept, but not counted.${pre ? ` (${plural(pre, "can", "cans")} so far.)` : ""}</div>`;
+    if (!items.length) {
+      html += `<div class="empty">
+        <svg viewBox="0 0 120 120"><path d="M60 34C50 27 34 26 20 29v58c14-3 30-2 40 5z" fill="var(--card)"/><path d="M60 34c10-7 26-8 40-5v58c-14-3-30-2-40 5z" fill="var(--field)"/><path d="M19 30v59c15-3 31-2 41 6 10-8 26-9 41-6V30" fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-linejoin="round"/><path d="M45 50l-8 15h6l-3 13 10-17h-6l4-11z" fill="var(--orange)"/></svg>
+        <b>Nothing here yet</b>Tap + to add your first can.</div>`;
+      root.innerHTML = html; return;
+    }
+    html += `<div class="tiles">
+      <div class="tile"><div class="k">Drunk in total</div><div class="v">${total}</div><div class="s">cans since 1 Jan 2027</div></div>
+      <div class="tile"><div class="k">Different kinds</div><div class="v">${items.length}</div><div class="s">${items.filter(i => i.zero === true).length} zero · ${items.filter(i => i.zero === false).length} sugar</div></div>
+      <div class="tile wide"><div class="k">Drunk most often</div>${top ? `<div class="fav" data-id="${top.it.id}" style="margin-top:8px">${pic(top.it, "badge")}<div class="main"><div class="nm">${esc(top.it.name)}</div><div class="bolts">${bolts(overall(top.it))}</div></div><div class="v">${top.n}×</div></div>` : '<div class="s" style="margin-top:6px">Nothing counted yet.</div>'}</div>
+    </div>
+    <div class="card"><h3>${esc(monthName(m0))}<small>${plural(thisMonth, "can", "cans")} · last month ${lastMonth}</small></h3>${barChart(perDay, perDay.map((_, i) => String(i + 1)), { every: 5 })}</div>`;
+    const monthRank = ranked(m0, m1);
+    if (monthRank.length) html += `<div class="card"><h3>This month's most drunk</h3>${rankList(monthRank, r => `${r.n}×`, 5)}</div>`;
+    root.innerHTML = html;
+    wireRanks(root);
+  }
+
+  // ---- Drinks ----
+  function sortedDrinks() {
     const q = query.trim().toLowerCase();
-    let list = items.filter(it => !q || it.name.toLowerCase().includes(q) || (it.desc || "").toLowerCase().includes(q));
-    if (sort === "new") list.sort((a, b) => b.at - a.at);
-    if (sort === "top") list.sort((a, b) => b.rating - a.rating || b.at - a.at);
+    const list = items.filter(it => !q || it.name.toLowerCase().includes(q) || (it.desc || "").toLowerCase().includes(q));
+    const last = it => Math.max(it.at || 0, ...it.log);
+    if (sort === "new") list.sort((a, b) => last(b) - last(a));
+    if (sort === "top") list.sort((a, b) => overall(b) - overall(a) || last(b) - last(a));
+    if (sort === "most") list.sort((a, b) => countIn(b) - countIn(a) || b.log.length - a.log.length || a.name.localeCompare(b.name));
     if (sort === "az") list.sort((a, b) => a.name.localeCompare(b.name));
     return list;
   }
-
-  function render() {
+  function renderDrinks() {
     $("tools").hidden = items.length === 0;
     const list = $("list");
     list.textContent = "";
-    if (!items.length) {
-      list.innerHTML = `<div class="empty">
-        <svg viewBox="0 0 120 120"><path d="M60 34C50 27 34 26 20 29v58c14-3 30-2 40 5z" fill="var(--card)"/><path d="M60 34c10-7 26-8 40-5v58c-14-3-30-2-40 5z" fill="var(--field)"/><path d="M19 30v59c15-3 31-2 41 6 10-8 26-9 41-6V30" fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-linejoin="round"/><path d="M45 50l-8 15h6l-3 13 10-17h-6l4-11z" fill="var(--orange)"/></svg>
-        <b>Nothing here yet</b>Tap + to rate your first can.</div>`;
-      return;
-    }
-    const shown = sorted();
-    if (!shown.length) {
-      const e = document.createElement("div"); e.className = "empty"; e.textContent = "No drink matches your search.";
-      list.append(e); return;
-    }
-    for (const it of shown) {
+    if (!items.length) { list.innerHTML = '<div class="empty"><b>No drinks yet</b>Tap + to add your first can.</div>'; return; }
+    const rows = sortedDrinks();
+    if (!rows.length) { list.innerHTML = '<div class="empty">No drink matches your search.</div>'; return; }
+    for (const it of rows) {
       const card = document.createElement("div");
       card.className = "item"; card.tabIndex = 0;
-      const badge = document.createElement("div"); badge.className = "badge";
-      if (it.photo) {
-        badge.classList.add("photo");
-        const img = document.createElement("img"); img.src = it.photo; img.alt = ""; img.loading = "lazy";
-        badge.append(img);
-      } else badge.textContent = (it.name.trim()[0] || "?").toUpperCase();
-      const main = document.createElement("div"); main.className = "main";
-      const name = document.createElement("div"); name.className = "name"; name.textContent = it.name;
-      main.append(name);
-      if (it.desc) { const d = document.createElement("div"); d.className = "desc"; d.textContent = it.desc; main.append(d); }
-      const side = document.createElement("div"); side.className = "side";
-      const b = document.createElement("div"); b.className = "bolts"; b.innerHTML = bolts(it.rating);
-      b.setAttribute("aria-label", `${it.rating} of 5`);
-      const w = document.createElement("div"); w.className = "when"; w.textContent = when(it.at);
-      side.append(b, w);
-      card.append(badge, main, side);
-      card.onclick = () => openSheet(it);
-      card.onkeydown = e => { if (e.key === "Enter") openSheet(it); };
+      const n = countIn(it), extra = it.log.length - n;
+      card.innerHTML = `${pic(it, "badge")}<div class="main"><div class="name">${esc(it.name)}</div>
+        <div class="meta"><span class="bolts" aria-label="${fmtScore(overall(it))} of 5">${bolts(overall(it))}</span><span class="score">${fmtScore(overall(it))}</span>${kindBadge(it)}</div>
+        <div class="meta">${plural(n, "time", "times")}${extra ? ` <span>(+${extra} before 2027)</span>` : ""}</div></div>
+        <button class="plus" aria-label="Drank one more ${esc(it.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`;
+      card.querySelector(".plus").onclick = e => { e.stopPropagation(); drink(it); };
+      card.onclick = () => openDetail(it);
+      card.onkeydown = e => { if (e.key === "Enter") openDetail(it); };
       list.append(card);
     }
   }
 
-  function setRating(v) {
-    rating = v;
-    document.querySelectorAll("#pick button").forEach(b => b.classList.toggle("on", Number(b.dataset.v) <= v));
-    $("val").textContent = v ? `${v} of 5` : "Tap to rate";
+  // One more can of a drink already here: only the date and time are added, nothing else changes.
+  function drink(it) {
+    const t = Date.now();
+    it.log.push(t);
+    save(); renderAll();
+    if (shown === it) renderDetail();
+    toast(`${it.name}: ${plural(it.log.length, "can", "cans")}`, () => { it.log = it.log.filter(x => x !== t); save(); renderAll(); if (shown === it) renderDetail(); });
   }
+
+  // ---- Statistics ----
+  function renderStats() {
+    const root = $("stats");
+    const now = Date.now();
+    const firstMonth = startOf("month", START), lastMonth = startOf("month", Math.max(now, START));
+    let from, to, label, chart = "";
+    if (period === "all") { from = START; to = Infinity; label = "Since 1 January 2027"; }
+    else { from = cursor; to = addUnit(period, cursor, 1); label = period === "year" ? String(new Date(cursor).getFullYear()) : monthName(cursor); }
+    const minC = startOf(period === "year" ? "year" : "month", START), maxC = startOf(period === "year" ? "year" : "month", Math.max(now, START));
+    const total = items.reduce((a, it) => a + countIn(it, from, to), 0);
+    const elapsedDays = Math.max(0, (Math.min(to, now) - Math.max(from, START)) / 864e5);
+    const perWeek = elapsedDays >= 1 ? (total / elapsedDays * 7) : null;
+
+    // the chart: days of a month, months of a year, or every month since the start
+    let busiest = null;
+    if (period === "month") {
+      const d = new Date(from), n = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+      const v = Array(n).fill(0);
+      for (const { t } of allLogs()) if (counted(t) && t >= from && t < to) v[new Date(t).getDate() - 1]++;
+      chart = `<div class="card"><h3>Day by day</h3>${barChart(v, v.map((_, i) => String(i + 1)), { every: 5, markMax: true })}</div>`;
+    } else {
+      const months = [];
+      for (let m = period === "year" ? from : firstMonth; m <= (period === "year" ? addUnit("month", from, 11) : lastMonth); m = addUnit("month", m, 1)) months.push(m);
+      const v = months.map(m => items.reduce((a, it) => a + countIn(it, m, addUnit("month", m, 1)), 0));
+      const best = Math.max(...v);
+      if (best > 0) busiest = { m: months[v.indexOf(best)], n: best };
+      const short = m => new Date(m).toLocaleDateString(undefined, { month: "narrow" });
+      const labels = period === "year" ? months.map(short) : months.map(m => new Date(m).getMonth() === 0 ? String(new Date(m).getFullYear()) : short(m));
+      chart = `<div class="card"><h3>Month by month${busiest ? `<small>most in ${esc(monthName(busiest.m))}: ${busiest.n}</small>` : ""}</h3>${barChart(v, labels, { numbers: true, markMax: true, minWidth: period === "all" ? months.length * 22 : 0 })}</div>`;
+      if (period === "all") {
+        const years = [];
+        for (let y = startOf("year", START); y <= startOf("year", Math.max(now, START)); y = addUnit("year", y, 1)) years.push(y);
+        if (years.length > 1) {
+          const yv = years.map(y => items.reduce((a, it) => a + countIn(it, y, addUnit("year", y, 1)), 0));
+          chart += `<div class="card"><h3>Year by year</h3>${barChart(yv, years.map(y => String(new Date(y).getFullYear())), { numbers: true })}</div>`;
+        }
+      }
+    }
+
+    const zero = items.filter(i => i.zero === true).reduce((a, it) => a + countIn(it, from, to), 0);
+    const sugar = items.filter(i => i.zero === false).reduce((a, it) => a + countIn(it, from, to), 0);
+    const most = ranked(from, to);
+    const once = ranked().filter(r => r.n === 1);
+    const rated = items.filter(it => overall(it) > 0).sort((a, b) => overall(b) - overall(a) || countIn(b) - countIn(a)).map(it => ({ it }));
+
+    let html = `<div class="seg" id="per" style="margin-bottom:12px">
+        <button type="button" data-p="month">Month</button><button type="button" data-p="year">Year</button><button type="button" data-p="all">All time</button></div>`;
+    html += period === "all" ? `<div class="stepper"><b>${esc(label)}</b></div>`
+      : `<div class="stepper"><button type="button" id="prev" ${cursor <= minC ? "disabled" : ""} aria-label="Earlier">‹</button><b>${esc(label)}</b><button type="button" id="next" ${cursor >= maxC ? "disabled" : ""} aria-label="Later">›</button></div>`;
+    if (now < START) html += '<div class="notice">Counting starts on 1 January 2027, so the statistics stay empty until then.</div>';
+    html += `<div class="tiles">
+      <div class="tile"><div class="k">Cans</div><div class="v">${total}</div><div class="s">${esc(period === "all" ? "in total" : period === "year" ? "this year" : "this month")}</div></div>
+      <div class="tile"><div class="k">On average</div><div class="v">${perWeek == null ? "–" : perWeek.toFixed(1)}</div><div class="s">a week${perWeek == null ? "" : ` · ${(perWeek / 7 * 30.44).toFixed(1)} a month`}</div></div>
+    </div>`;
+    html += chart;
+    if (zero + sugar) {
+      const z = Math.round(zero / (zero + sugar) * 100);
+      html += `<div class="card"><h3>Zero or sugar</h3><div class="split"><i style="width:${z}%"></i><i style="width:${100 - z}%"></i></div><div class="legend"><span>Zero ${zero} (${z} %)</span><span>Sugar ${sugar} (${100 - z} %)</span></div></div>`;
+    }
+    html += `<div class="card"><h3>Drunk most often<small>${esc(period === "all" ? "all time" : label)}</small></h3>${rankList(most, r => `${r.n}×`)}</div>`;
+    html += `<div class="card"><h3>Your favourites<small>highest overall rating</small></h3>${rankList(rated, r => `${fmtScore(overall(r.it))} ★`)}</div>`;
+    const bestPer = CATS.map(c => { const b = items.filter(it => it.ratings[c.key] > 0).sort((x, y) => y.ratings[c.key] - x.ratings[c.key] || overall(y) - overall(x))[0]; return b ? { c, it: b } : null; }).filter(Boolean);
+    if (bestPer.length) html += `<div class="card"><h3>Best rated by category</h3><ol class="rank">${bestPer.map(r => `<li data-id="${r.it.id}"><span class="t" style="flex:none;width:96px;color:var(--muted);font-weight:600">${esc(r.c.label)}</span>${pic(r.it, "mini")}<span class="t">${esc(r.it.name)}</span><span class="r">${r.it.ratings[r.c.key]} ★</span></li>`).join("")}</ol></div>`;
+    html += `<div class="card"><h3>Drunk only once<small>${plural(once.length, "kind", "kinds")}</small></h3>${rankList(once, r => esc(day(r.it.log.filter(counted)[0])), 50)}</div>`;
+    root.innerHTML = html;
+    root.querySelectorAll("#per button").forEach(b => { b.classList.toggle("on", b.dataset.p === period); b.onclick = () => { period = b.dataset.p; if (period !== "all") cursor = startOf(period, Math.max(now, START)); renderStats(); }; });
+    if ($("prev")) $("prev").onclick = () => { cursor = addUnit(period, cursor, -1); renderStats(); };
+    if ($("next")) $("next").onclick = () => { cursor = addUnit(period, cursor, 1); renderStats(); };
+    wireRanks(root);
+  }
+
+  function renderAll() { renderHome(); renderDrinks(); renderStats(); }
+  function setView(v) {
+    view = v;
+    document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+    for (const s of ["home", "drinks", "stats"]) $(s).hidden = s !== v;
+    window.scrollTo(0, 0);
+  }
+
+  // ---- Detail ----
+  function openDetail(it) {
+    if (!it) return;
+    shown = it; renderDetail();
+    $("detail").classList.add("open"); $("scrim").classList.add("open"); $("detail").setAttribute("aria-hidden", "false");
+  }
+  function closeDetail() { shown = null; $("detail").classList.remove("open"); $("detail").setAttribute("aria-hidden", "true"); if (!$("sheet").classList.contains("open")) $("scrim").classList.remove("open"); }
+  function renderDetail() {
+    const it = shown; if (!it) return;
+    const n = countIn(it), log = [...it.log].sort((a, b) => b - a);
+    const big = it.photo ? `<div class="big"><img src="${it.photo}" alt=""></div>` : `<div class="big">${esc((it.name.trim()[0] || "?").toUpperCase())}</div>`;
+    const cats = CATS.map(c => `<div class="kv"><span>${esc(c.label)}</span>${it.ratings[c.key] ? `<span class="bolts">${bolts(it.ratings[c.key])}</span>` : '<span>not rated</span>'}</div>`).join("");
+    $("dBody").innerHTML = `<div class="detail-top">${big}<div><h2>${esc(it.name)}</h2>${kindBadge(it)}<div class="bolts" style="margin-top:6px">${bolts(overall(it))}</div><div class="score">Overall ${fmtScore(overall(it))} of 5</div></div></div>
+      <div class="card" style="box-shadow:none;background:var(--field)">${cats}${it.desc ? `<div class="kv" style="display:block"><span>Notes</span><div style="margin-top:4px;overflow-wrap:anywhere">${esc(it.desc)}</div></div>` : ""}</div>
+      <div class="card" style="box-shadow:none;background:var(--field)"><h3>Drunk ${plural(n, "time", "times")}${n !== it.log.length ? `<small>+${it.log.length - n} before 2027, not counted</small>` : ""}</h3>
+        ${log.length ? `<ul class="log">${log.map(t => `<li class="${counted(t) ? "" : "pre"}"><span>${esc(day(t))} · ${esc(time(t))}</span><button type="button" data-t="${t}" aria-label="Remove this one">×</button></li>`).join("")}</ul>` : '<p class="none">Not drunk yet.</p>'}
+      </div>
+      <div class="btnrow"><button type="button" class="save" id="dDrink">+ Drank one now</button></div>`;
+    $("dDrink").onclick = () => drink(it);
+    $("dBody").querySelectorAll(".log button").forEach(b => b.onclick = () => {
+      const t = Number(b.dataset.t), i = it.log.indexOf(t);
+      if (i < 0) return;
+      it.log.splice(i, 1); save(); renderAll(); renderDetail();
+      toast("Removed", () => { it.log.push(t); save(); renderAll(); if (shown === it) renderDetail(); });
+    });
+  }
+
+  // ---- Form: add or edit a drink ----
+  function renderRates() {
+    $("rates").innerHTML = CATS.map(c => `<div class="rate-row"><div class="lbl">${esc(c.label)}</div><div class="hint">${esc(c.hint)}</div>
+      <div class="pick small" data-c="${c.key}">${[1, 2, 3, 4, 5].map(v => `<button type="button" data-v="${v}" aria-label="${v} of 5"><svg viewBox="0 0 24 32">${BOLT}</svg></button>`).join("")}<span class="val"></span></div></div>`).join("");
+    $("rates").querySelectorAll(".pick").forEach(p => p.querySelectorAll("button").forEach(b => b.onclick = () => {
+      const k = p.dataset.c, v = Number(b.dataset.v);
+      ratings[k] = ratings[k] === v ? 0 : v; paintRates();
+    }));
+  }
+  function paintRates() {
+    $("rates").querySelectorAll(".pick").forEach(p => {
+      const v = ratings[p.dataset.c] || 0;
+      p.querySelectorAll("button").forEach(b => b.classList.toggle("on", Number(b.dataset.v) <= v));
+      p.querySelector(".val").textContent = v ? `${v} of 5` : "Tap to rate";
+    });
+    const o = overall({ ratings, rating: editing && editing.rating });
+    $("overall").innerHTML = o ? `<span class="bolts">${bolts(o)}</span>${fmtScore(o)}` : "–";
+  }
+  function setKind(k) { kind = k; document.querySelectorAll("#kind button").forEach(b => b.classList.toggle("on", b.dataset.k === k)); }
 
   // A photo is cut to a square and shrunk to 256 px JPEG (about 20 KB), so hundreds fit in the phone's storage for this page.
   function setPhoto(src) {
@@ -282,61 +590,68 @@ header img{width:44px;height:44px;border-radius:11px;box-shadow:var(--shadow)}
   function openSheet(item) {
     editing = item || null;
     $("sheetTitle").textContent = item ? "Edit drink" : "New drink";
-    $("save").textContent = item ? "Save changes" : "Add to list";
+    $("save").textContent = item ? "Save changes" : "Add and count one";
     $("del").hidden = !item;
     $("name").value = item ? item.name : "";
     $("desc").value = item ? item.desc || "" : "";
-    setRating(item ? item.rating : 0);
+    ratings = item ? { ...item.ratings } : {};
+    setKind(item ? (item.zero === true ? "zero" : item.zero === false ? "sugar" : null) : null);
+    paintRates();
     setPhoto(item ? item.photo || null : null);
     $("err").textContent = "";
+    $("sheet").scrollTop = 0;
     $("sheet").classList.add("open"); $("scrim").classList.add("open");
     $("sheet").setAttribute("aria-hidden", "false");
-
   }
   function closeSheet() {
     document.activeElement && document.activeElement.blur();
-    $("sheet").classList.remove("open"); $("scrim").classList.remove("open");
+    $("sheet").classList.remove("open");
     $("sheet").setAttribute("aria-hidden", "true");
+    if (!$("detail").classList.contains("open")) $("scrim").classList.remove("open");
   }
 
   function submit(e) {
     e.preventDefault();
     const name = $("name").value.trim(), desc = $("desc").value.trim();
     if (!name) { $("err").textContent = "Give the drink a name."; $("name").focus(); return; }
-    if (!rating) { $("err").textContent = "Tap 1 to 5 bolts to rate it."; return; }
+    if (!kind) { $("err").textContent = "Choose Zero or Sugar."; return; }
+    if (!editing && items.some(x => x.name.trim().toLowerCase() === name.toLowerCase())) { $("err").textContent = "That drink is already in your list: tap its + there."; return; }
+    const clean = Object.fromEntries(Object.entries(ratings).filter(([, v]) => v > 0));
+    if (!Object.keys(clean).length && !(editing && editing.rating)) { $("err").textContent = "Rate it in at least one category."; return; }
     if (editing) {
-      Object.assign(editing, { name, desc, rating, photo });
+      Object.assign(editing, { name, desc, ratings: clean, zero: kind === "zero", photo });
       if (!photo) delete editing.photo;
+      toast(save() ? "Saved" : "Saved, but the phone's storage is full");
+      if (shown === editing) renderDetail();
     } else {
-      const it = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, rating, desc, at: Date.now() };
+      const now = Date.now();
+      const it = { id: now.toString(36) + Math.random().toString(36).slice(2, 6), name, desc, zero: kind === "zero", ratings: clean, at: now, log: [now] };
       if (photo) it.photo = photo;
       items.push(it);
+      toast(save() ? `${name} added, 1 can` : "Saved, but the phone's storage is full");
     }
-    toast(save() ? (editing ? "Saved" : "Added") : "Saved, but the phone's storage is full");
-    closeSheet(); render();
+    closeSheet(); renderAll();
   }
 
   function remove() {
     if (!editing) return;
-    lastDeleted = editing;
-    items = items.filter(x => x.id !== editing.id);
-    save(); closeSheet(); render();
-    toast(`${lastDeleted.name} deleted`, true);
+    const gone = editing;
+    if (!confirm(`Delete ${gone.name} and its ${plural(gone.log.length, "can", "cans")}?`)) return;
+    items = items.filter(x => x.id !== gone.id);
+    save(); closeSheet(); closeDetail(); renderAll();
+    toast(`${gone.name} deleted`, () => { items.push(gone); save(); renderAll(); });
   }
 
-  function toast(text, undo = false) {
+  function toast(text, undo) {
+    undoAction = undo || null;
     $("toastText").textContent = text;
     $("undo").hidden = !undo;
     $("toast").classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { $("toast").classList.remove("show"); lastDeleted = null; }, undo ? 5000 : 1600);
+    toastTimer = setTimeout(() => { $("toast").classList.remove("show"); undoAction = null; }, undo ? 5000 : 1600);
   }
 
-  $("undo").onclick = () => {
-    if (!lastDeleted) return;
-    items.push(lastDeleted); lastDeleted = null;
-    save(); render(); $("toast").classList.remove("show");
-  };
+  $("undo").onclick = () => { if (undoAction) undoAction(); undoAction = null; $("toast").classList.remove("show"); };
   $("add").onclick = () => openSheet(null);
   $("photoTile").onclick = choosePhoto;
   $("photoPick").onclick = choosePhoto;
@@ -348,19 +663,23 @@ header img{width:44px;height:44px;border-radius:11px;box-shadow:var(--shadow)}
     catch { $("err").textContent = "That photo could not be read. Try another one."; }
   };
   $("cancel").onclick = closeSheet;
-  $("scrim").onclick = closeSheet;
+  $("scrim").onclick = () => { if ($("sheet").classList.contains("open")) closeSheet(); else closeDetail(); };
   $("sheet").onsubmit = submit;
   $("del").onclick = remove;
-  $("name").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("desc").focus(); } });
-  document.querySelectorAll("#pick button").forEach(b => b.onclick = () => setRating(Number(b.dataset.v) === rating ? 0 : Number(b.dataset.v)));
+  $("dClose").onclick = closeDetail;
+  $("dEdit").onclick = () => openSheet(shown);
+  $("name").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("name").blur(); } });
+  document.querySelectorAll("#kind button").forEach(b => b.onclick = () => setKind(b.dataset.k));
+  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => setView(b.dataset.v));
   document.querySelectorAll(".sort button").forEach(b => b.onclick = () => {
     sort = b.dataset.s;
     document.querySelectorAll(".sort button").forEach(x => x.classList.toggle("on", x === b));
-    render();
+    renderDrinks();
   });
-  $("q").addEventListener("input", e => { query = e.target.value; render(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
-  render();
+  $("q").addEventListener("input", e => { query = e.target.value; renderDrinks(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { if ($("sheet").classList.contains("open")) closeSheet(); else closeDetail(); } });
+  renderRates();
+  renderAll();
 }
 </script>
 </body>
